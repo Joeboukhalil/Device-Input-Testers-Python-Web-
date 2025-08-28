@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gyroscope Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #data {
+      font-size: 1.5em;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Phone Gyroscope Test</h1>
+  <p>Move or rotate your phone to see gyroscope data below:</p>
+  <div id="data">
+    <p>Alpha (Z-axis): <span id="alpha">0</span></p>
+    <p>Beta (X-axis): <span id="beta">0</span></p>
+    <p>Gamma (Y-axis): <span id="gamma">0</span></p>
+  </div>
+
+  <script>
+    if (window.DeviceOrientationEvent) {
+      window.addEventListener("deviceorientation", function(event) {
+        document.getElementById("alpha").textContent = event.alpha.toFixed(2);
+        document.getElementById("beta").textContent = event.beta.toFixed(2);
+        document.getElementById("gamma").textContent = event.gamma.toFixed(2);
+      }, true);
+    } else {
+      document.getElementById("data").innerHTML = "<p>Gyroscope not supported on this device.</p>";
+    }
+  </script>
+</body>
+</html>
